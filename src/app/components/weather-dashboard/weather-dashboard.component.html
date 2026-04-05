@@ -1,0 +1,146 @@
+<div class="container">
+
+  <h1 class="title">Weather Dashboard</h1>
+
+  <div class="search-row">
+
+    <!-- Country Dropdown -->
+    <!-- Country Dropdown -->
+  <select [(ngModel)]="country">
+    <option value="IN">India</option>
+    <option value="US">USA</option>
+    <option value="GB">UK</option>
+    <option value="AU">Australia</option>
+    <option value="CA">Canada</option>
+    <option value="DE">Germany</option>
+    <option value="FR">France</option>
+    <option value="IT">Italy</option>
+    <option value="JP">Japan</option>
+    <option value="CN">China</option>
+    <option value="BR">Brazil</option>
+    <option value="MX">Mexico</option>
+    <option value="ZA">South Africa</option>
+    <option value="NZ">New Zealand</option>
+    <option value="SG">Singapore</option>
+    <option value="AE">UAE</option>
+  </select>
+
+    <!-- City Dropdown -->
+<select [(ngModel)]="city">
+  <!-- India Cities -->
+  <!-- India Cities -->
+<option *ngIf="country==='IN'" value="Bengaluru">Bengaluru</option>
+<option *ngIf="country==='IN'" value="Hyderabad">Hyderabad</option>
+<option *ngIf="country==='IN'" value="Delhi">Delhi</option>
+<option *ngIf="country==='IN'" value="Mumbai">Mumbai</option>
+<option *ngIf="country==='IN'" value="Chennai">Chennai</option>
+<option *ngIf="country==='IN'" value="Kurnool">Kurnool</option>
+<option *ngIf="country==='IN'" value="Vijayawada">Vijayawada</option>
+<option *ngIf="country==='IN'" value="Pune">Pune</option>
+<option *ngIf="country==='IN'" value="Kolkata">Kolkata</option>
+<option *ngIf="country==='IN'" value="Jaipur">Jaipur</option>
+<option *ngIf="country==='IN'" value="Lucknow">Lucknow</option>
+<option *ngIf="country==='IN'" value="Patna">Patna</option>
+<option *ngIf="country==='IN'" value="Indore">Indore</option>
+<option *ngIf="country==='IN'" value="Bhopal">Bhopal</option>
+<option *ngIf="country==='IN'" value="Nagpur">Nagpur</option>
+<option *ngIf="country==='IN'" value="Surat">Surat</option>
+<option *ngIf="country==='IN'" value="Kanpur">Kanpur</option>
+<option *ngIf="country==='IN'" value="Visakhapatnam">Visakhapatnam</option>
+<option *ngIf="country==='IN'" value="Vadodara">Vadodara</option>
+<option *ngIf="country==='IN'" value="Coimbatore">Coimbatore</option>
+<option *ngIf="country==='IN'" value="Madurai">Madurai</option>
+<option *ngIf="country==='IN'" value="Thiruvananthapuram">Thiruvananthapuram</option>
+<option *ngIf="country==='IN'" value="Guwahati">Guwahati</option>
+<option *ngIf="country==='IN'" value="Agra">Agra</option>
+<option *ngIf="country==='IN'" value="Amritsar">Amritsar</option>
+<option *ngIf="country==='IN'" value="Rajkot">Rajkot</option>
+<option *ngIf="country==='IN'" value="Kochi">Kochi</option>
+<option *ngIf="country==='IN'" value="Mysuru">Mysuru</option>
+
+  <!-- USA Cities -->
+  <option *ngIf="country==='US'" value="New York">New York</option>
+  <option *ngIf="country==='US'" value="Los Angeles">Los Angeles</option>
+  <option *ngIf="country==='US'" value="Chicago">Chicago</option>
+  <option *ngIf="country==='US'" value="Houston">Houston</option>
+  <option *ngIf="country==='US'" value="San Francisco">San Francisco</option>
+
+  <!-- UK Cities -->
+  <option *ngIf="country==='GB'" value="London">London</option>
+  <option *ngIf="country==='GB'" value="Manchester">Manchester</option>
+  <option *ngIf="country==='GB'" value="Birmingham">Birmingham</option>
+
+  <!-- Australia Cities -->
+  <option *ngIf="country==='AU'" value="Sydney">Sydney</option>
+  <option *ngIf="country==='AU'" value="Melbourne">Melbourne</option>
+  <option *ngIf="country==='AU'" value="Brisbane">Brisbane</option>
+
+  <!-- Canada Cities -->
+  <option *ngIf="country==='CA'" value="Toronto">Toronto</option>
+  <option *ngIf="country==='CA'" value="Vancouver">Vancouver</option>
+  <option *ngIf="country==='CA'" value="Montreal">Montreal</option>
+
+  <!-- Germany Cities -->
+  <option *ngIf="country==='DE'" value="Berlin">Berlin</option>
+  <option *ngIf="country==='DE'" value="Munich">Munich</option>
+  <option *ngIf="country==='DE'" value="Frankfurt">Frankfurt</option>
+
+  <!-- France Cities -->
+  <option *ngIf="country==='FR'" value="Paris">Paris</option>
+  <option *ngIf="country==='FR'" value="Lyon">Lyon</option>
+  <option *ngIf="country==='FR'" value="Marseille">Marseille</option>
+
+  <!-- Italy Cities -->
+  <option *ngIf="country==='IT'" value="Rome">Rome</option>
+  <option *ngIf="country==='IT'" value="Milan">Milan</option>
+  <option *ngIf="country==='IT'" value="Naples">Naples</option>
+
+  <!-- Japan Cities -->
+  <option *ngIf="country==='JP'" value="Tokyo">Tokyo</option>
+  <option *ngIf="country==='JP'" value="Osaka">Osaka</option>
+  <option *ngIf="country==='JP'" value="Kyoto">Kyoto</option>
+
+  <!-- China Cities -->
+  <option *ngIf="country==='CN'" value="Beijing">Beijing</option>
+  <option *ngIf="country==='CN'" value="Shanghai">Shanghai</option>
+  <option *ngIf="country==='CN'" value="Guangzhou">Guangzhou</option>
+
+  <!-- Add more countries and cities the same way -->
+</select>
+
+    <button (click)="getWeather()">Get Weather</button>
+
+  </div>
+
+  <div *ngIf="weatherData">
+
+    <app-current-weather
+      [weather]="weatherData.current"
+      [location]="weatherData.location">
+    </app-current-weather>
+
+    <app-hourly-forecast
+      [hourlyData]="weatherData.hourly">
+    </app-hourly-forecast>
+
+    <app-daily-forecast
+      [dailyData]="weatherData.daily">
+    </app-daily-forecast>
+
+  </div>
+
+  <div class="recent-row">
+    <div>
+      <span class="recent-title">Recent Cities:</span>
+      <button *ngFor="let city of recentCities"
+              (click)="selectRecentCity(city)">
+        {{ city }}
+      </button>
+    </div>
+
+    <button class="clear-btn" (click)="clearHistory()">
+      Clear History
+    </button>
+  </div>
+
+</div>

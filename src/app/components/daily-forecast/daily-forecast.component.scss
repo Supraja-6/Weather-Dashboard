@@ -1,0 +1,14 @@
+.daily-container {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+
+.daily-card {
+  background: #fff3cd;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: center;
+  min-width: 130px;
+}

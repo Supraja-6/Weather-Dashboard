@@ -1,0 +1,14 @@
+.hourly-container {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+
+.hourly-card {
+  background: #e3f2fd;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: center;
+  min-width: 110px;
+}

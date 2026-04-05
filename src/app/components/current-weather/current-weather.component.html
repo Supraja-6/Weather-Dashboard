@@ -1,0 +1,24 @@
+<div class="current-card" *ngIf="weather && location">
+
+  <h2 class="city-name">
+    {{ location.name }}, {{ location.country }}
+  </h2>
+
+  <div class="weather-main">
+    <div class="temp">
+      {{ weather.temperature }}°C
+    </div>
+
+    <div class="icon">
+      <img [src]="getWeatherIconUrl(weather.icon)" />
+    </div>
+  </div>
+
+  <p class="desc">{{ weather.description }}</p>
+
+  <div class="details">
+    <div>Humidity: {{ weather.humidity }}%</div>
+    <div>Wind: {{ weather.windSpeed }} km/h</div>
+  </div>
+
+</div>

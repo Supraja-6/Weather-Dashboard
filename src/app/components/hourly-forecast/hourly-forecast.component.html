@@ -1,0 +1,13 @@
+<h2>Hourly Forecast</h2>
+
+<div class="hourly-container">
+  <div class="hourly-card card" *ngFor="let hour of hourlyData">
+
+    <div>{{ formatTime(hour.time) }}</div>
+
+    <img [src]="getWeatherIconUrl(hour.icon)" />
+
+    <div>{{ hour.temperature }}°C</div>
+
+  </div>
+</div>

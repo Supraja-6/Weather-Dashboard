@@ -1,0 +1,13 @@
+<h2>7 Day Forecast</h2>
+
+<div class="daily-container">
+  <div class="daily-card card" *ngFor="let day of dailyData">
+
+    <div>{{ getDay(day.date) }}</div>
+
+    <img [src]="getWeatherIconUrl(day.icon)" />
+
+    <div>{{ day.minTemp }}° / {{ day.maxTemp }}°</div>
+
+  </div>
+</div>
